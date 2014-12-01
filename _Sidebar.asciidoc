@@ -23,7 +23,6 @@
 * link:guide-testing[Testing]
 * link:guide-transactions[Transaction Handling]
 * link:guide-aop[AOP]
-* link:guide-monitoring[Monitoring]
 * link:guide-auditing[Auditing]
 * link:guide-accessibility[Accessibility]
 * link:guide-caching[Caching]
