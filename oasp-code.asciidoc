@@ -1,0 +1,26 @@
+:toc:
+toc::[]
+
+= OASP Code
+
+We are looking forward for your contribution to OASP4J. This documentation describes the lean conventions to follow. Please note that this is an open and international project and all content has to be in (American) English language.
+
+== Code contribution
+For contributions to the code please consider:
+
+* ensure that we stick to our own link:coding-conventions[].
+* check in features or fixes as individual commits associated with an link:../issues[issue] using the commit message format:
++
+[source]
+#<issueId>: <describe your change>
++
+Then github will automatically link the commit in the issue. In case you worked on an issue from a different repository (e.g. change in +oasp4j-sample+ due to issue in +oasp4j+) we use this commit message format:
+[source]
+oasp/<repository>#<issueId>: <describe your change>
++
+So as an example:
+[source]
+oasp/oasp4j#1: added REST service for tablemanagement
+* use a pull request for larger changes or if you do not have commit permissions
+* we will use git-flow (TODO)?
+* see also the link:oasp-documentation[documentation] guidelines.
