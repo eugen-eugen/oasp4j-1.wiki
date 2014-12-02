@@ -532,23 +532,40 @@ Obviously you need to configure why type of database you want to use as well as 
 
 [source, properties]
 ----
-  database.hibernate.dialect = org.hibernate.dialect.H2Dialect
-  database.datasource = org.h2.jdbcx.JdbcDataSource
-  database.hibernate.hbm2ddl.auto = create
-  database.hibernate.show.sql = false
+  database.url=jdbc:postgresql://database.enterprise.com/app
+  database.user.login=appuser01
+  database.hibernate.dialect = org.hibernate.dialect.PostgreSQLDialect
+  database.hibernate.hbm2ddl.auto=validate
 ----
 
 The environment specific settings (especially passwords) are configured by the operators in +application.properties+. For further details consult the link:guide-configuration[configuration guide]. It can also override the default values. The relevant configuration properties can be seen by the following example for the development environment (located in +src/test/resources+):
 
+[source, properties]
+----
+  database.url=jdbc:postgresql://localhost/app
+  database.user.password=************
+  database.hibernate.hbm2ddl.auto=create
+----
+
 For further details about +database.hibernate.hbm2ddl.auto+ please see https://docs.jboss.org/hibernate/orm/3.3/reference/en-US/html/session-configuration.html#configuration-misc-properties[here]. For production and acceptance environments we use the value +validate+ that should be set as default.
+
+=== Database Migration
+For database migrations we use http://flywaydb.org/[Flyway]. Flyway can be used standalone or can be integrated via its api to make sure the database migration takes place on startup.
+To enable auto migration on startup (not recommended for productive environment) set the following property in the proreties file mentioned above.
 
 [source, properties]
 ----
-  database.user.login = sa
-  database.user.password =
-  database.url = jdbc:h2:tcp://localhost:8043/restaurant-db;INIT=create schema if not exists public
-
+  database.migration.auto = true
 ----
+Set it to +false+ to disable auto migration. If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database.
+
+[source, properties]
+----
+  database.hibernate.hbm2ddl.auto=validate
+----
+
+New database migrations are added to +src/main/resources/db/migrations+. They can be http://flywaydb.org/documentation/migration/sql.html[sql] based or http://flywaydb.org/documentation/migration/java.html[java] based and follow this naming convention:
+V<version>__<description> (e.g.: V0003__Add_new_table.sql).
 
 == Security
 === SQL-Injection
