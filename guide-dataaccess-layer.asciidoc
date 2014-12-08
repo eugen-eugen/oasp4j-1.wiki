@@ -551,13 +551,14 @@ For further details about +database.hibernate.hbm2ddl.auto+ please see https://d
 
 === Database Migration
 For database migrations we use http://flywaydb.org/[Flyway]. Flyway can be used standalone or can be integrated via its api to make sure the database migration takes place on startup.
-To enable auto migration on startup (not recommended for productive environment) set the following property in the proreties file mentioned above.
-
+To enable auto migration on startup (not recommended for productive environment) set the following property in the +application.properties+ file.
 [source, properties]
 ----
   database.migration.auto = true
 ----
-Set it to +false+ to disable auto migration. If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database.
+It is set to +false+ by default via +application-default.properties+ and shall be done explicitly in production environments. For development environment it is set to +true+ in order to simplify development. This is also recommend for regular test environments.
+
+If you want to use Flyway set the following property in any case to prevent Hibernate from doing changes on the database (pre-configured by default of OASP):
 
 [source, properties]
 ----
