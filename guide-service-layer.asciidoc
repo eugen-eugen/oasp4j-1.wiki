@@ -9,8 +9,6 @@ The service layer is responsible to expose functionality of the link:guide-logic
 * link:guide-security#authorization[authorization]
 * transformation of functionality to xref:protocol[technical protocols]
 
-NOTE: (JH) When using the enterprise architecture, all REST and SOAP services are deployed to the service-gateway and not part of the application. HTTP-Invoker fixes as EAM protocol? How about pure REST with single domain portal or Content Security Policy?
-
 == Types of Services
 If you want to create a service please distinguish the following types of services:
 
