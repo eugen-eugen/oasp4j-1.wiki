@@ -72,7 +72,7 @@ public class StaffManagementImpl extends AbstractLayerImpl implements StaffManag
     // ... The setter go here
 
     @Override
-    public StaffMemberEtoO getStaffMember(String login) {
+    public StaffMemberEto getStaffMember(String login) {
         return this.ucFindStaffMember.getStaffMember(login);
     }
 
