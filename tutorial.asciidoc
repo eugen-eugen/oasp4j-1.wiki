@@ -2,6 +2,6 @@
 
 TODO
 
-* xlink:tutorial-ide-setup[setup IDE]
-* xlink:tutorial-create-project[create your first project]
+* link:tutorial-ide-setup[setup IDE]
+* link:tutorial-create-project[create your first project]
 * ...
