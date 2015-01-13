@@ -59,7 +59,7 @@ back-end to the client or other consumers.
 
 Also you can see the (business) components as vertical boxes (e.g. _A_ and _X_) and how they are composed out of component parts each one assigned to one of the technical layers.
 
-Further, there are technical components for cross-cutting aspects grouped by the gray box on the right. Here is a complete list:
+Further, there are technical components for cross-cutting aspects grouped by the gray box on the left. Here is a complete list:
 
 * link:guide-security[Security]
 * link:guide-logging[Logging]
