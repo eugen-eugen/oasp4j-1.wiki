@@ -149,6 +149,11 @@ The OASP provides a ready to use module +oasp4j-security+ that is based on http:
 .OASP4J Security Model
 image::http://oasp.github.io/oasp4j/images/Security-AccessControl.png["access-control", width="450", link="http://oasp.github.io/oasp4j/images/Security-AccessControl.png"]
 
+The diagram shows the model of +oasp4j-security+ that separates two different aspects:
+
+* The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
+* The application security is using +oasp4j-security+ defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file +access-control-schema.xml+ (see https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
+
 ==== Role-based Authorization
 
 As state of the art oasp4j will focus on role-based authorization to cope with authorization for executing use case of an application. In the following we will describe also a simple solution already provided by the oasp4j-security module, which might be interesting for your project, but also can be simply replaced by any other source for authorization.
