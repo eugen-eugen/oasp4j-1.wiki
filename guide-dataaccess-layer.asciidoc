@@ -57,7 +57,6 @@ public class MoneyAttributeConverter implements AttributeConverter<Money, BigDec
   public Money convertToEntityAttribute(BigDecimal dbData) {
     return new Money(dbData);
   }
-
 }
 ----
 The annotation +@Converter+ is detected by the JPA vendor if the annotated class is in the packages to scan (see +beans-jpa.xml+). Further, +autoApply = true+ implies that the converter is automatically used for all properties of the handled datatype. Therefore all entities with properties of that datatype will automatically be mapped properly (in our example +Money+ is mapped as +BigDecimal+).
@@ -73,7 +72,7 @@ If binary or character large objects (BLOB/CLOB) should be used to store the val
 ----
 @Lob
 public byte[] getIcon() {
-    return this.icon;
+  return this.icon;
 }
 ----
 WARNING: Using a byte array will cause problems if BLOBs get large because the entire BLOB is loaded into the RAM of the server and has to be processed by the garbage collector. For larger BLOBs the type http://docs.oracle.com/javase/6/docs/api/java/sql/Blob.html[Blob] and streaming should be used.
@@ -81,7 +80,7 @@ WARNING: Using a byte array will cause problems if BLOBs get large because the e
 [source,java]
 ----
 public Blob getAttachment() {
-    return this.attachment;
+  return this.attachment;
 }
 ----
 
@@ -91,7 +90,7 @@ To store date and time related values, the temporal annotation can be used as sh
 ----
 @Temporal(TemporalType.TIMESTAMP)
 public java.util.Date getStart() {
-    return start;
+  return start;
 }
 ----
 Until Java8 the java data type +java.util.Date+ (or Jodatime) has to be used. 
@@ -111,7 +110,7 @@ For each DAO there is an interface named +<Entity>Dao+ that defines the API. For
 ----
 public interface MyEntityDao extends Dao<MyEntity> { 
 
-   List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria);
+  List<MyEntity> findByCriteria(MyEntitySearchCriteria criteria);
 }
 ----
 As you can see, the interface +Dao+ has a type parameter for the entity class. All CRUD operations are only inherited so you only have to declare the additional methods.
@@ -157,7 +156,7 @@ To avoid redundant occurrences of the query name (+get.open.order.positions.for.
 package io.oasp.gastronomy.restaurant.general.common.api.constants;
  
 public class NamedQueries {
-    public static final String GET_OPEN_ORDER_POSITION_FOR_ORDER = "get.open.order.positions.for.order"; 
+  public static final String GET_OPEN_ORDER_POSITION_FOR_ORDER = "get.open.order.positions.for.order"; 
 }
 ----
 Note that changing the name of the java constant (+GET_OPEN_ORDER_POSITION_FOR_ORDER+) can be done easily with refactoring. Further you can trace where the query is used by searching the references of the constant.
@@ -166,12 +165,12 @@ The following listing shows how to use this query (in class +StaffMemberDaoImpl+
 [source,java]
 ----
 public List<StaffMember> getStaffMemberByName(String firstName, String lastName) {
-    Query query = getEntityManager().createNamedQuery(NamedQueries.STAFFMEMBER_SEARCH_BY_NAME);
+  Query query = getEntityManager().createNamedQuery(NamedQueries.STAFFMEMBER_SEARCH_BY_NAME);
         
-    query.setParameter("firstName", firstName);
-    query.setParameter("lastName", lastName);
+  query.setParameter("firstName", firstName);
+  query.setParameter("lastName", lastName);
         
-    return query.getResultList();
+  return query.getResultList();
 }
 ----
 The EntityManager contains a method called +createNamedQuery(String)+, which takes as parameter the name of the query and creates a new query object. As the query has two parameters, these have to be set using the +setParameter(String, Object)+ method. +
@@ -184,7 +183,7 @@ With the usage of queries it is possible to avoid bidirectional relationships, w
 ----
 <query name="working.time.search.by.staff.member">
 
-     <![CDATA[select work from WorkingTime work where work.staffMember = :staffMember]]>
+  <![CDATA[select work from WorkingTime work where work.staffMember = :staffMember]]>
 
 </query>
 ----    
@@ -192,11 +191,9 @@ The method looks as follows (extract of class +WorkingTimeDaoImpl+):
 [source,java]
 ----
 public List<WorkingTime> getWorkingTimesForStaffMember(StaffMember staffMember) {
-    Query query = getEntityManager().createNamedQuery(NamedQueries.WORKING_TIMES_SEARCH_BY_STAFFMEMBER);
-        
-    query.setParameter("staffMember", staffMember);
-        
-    return query.getResultList();
+  Query query = getEntityManager().createNamedQuery(NamedQueries.WORKING_TIMES_SEARCH_BY_STAFFMEMBER);
+  query.setParameter("staffMember", staffMember);
+  return query.getResultList();
 }
 ----
 Do not forget to adapt the +WorkingTimeDao+ interface and the +NamedQueries+ class accordingly.
@@ -246,9 +243,7 @@ The following listing shows how this can be modeled using JPA:
 ...
 
 @Entity
-
 public class WorkingTime {
-       
    ...
 
    private StaffMember staffMember;
@@ -273,16 +268,16 @@ The relationship of the example listed above is currently an unidirectional one,
 To make it a bidirectional one, the following code has to be added to +StaffMember+:
 [source,java]
 ----
-private Set<WorkingTimes> workingTimes;
+  private Set<WorkingTimes> workingTimes;
  
-   @OneToMany(mappedBy="staffMember")
-   public Set<WorkingTime> getWorkingTimes() {
-        return workingTimes;
-   }
+  @OneToMany(mappedBy="staffMember")
+  public Set<WorkingTime> getWorkingTimes() {
+    return workingTimes;
+  }
        
-   public void setWorkingTimes(Set<WorkingTime> workingTimes) {
-      this.workingTimes = workingTimes;
-   }
+  public void setWorkingTimes(Set<WorkingTime> workingTimes) {
+    this.workingTimes = workingTimes;
+  }
 ----
 To make the relationship bidirectional, the tables in the database do not have to be changed. Instead the column that corresponds to the attribute +staffMember+ in class +WorkingTime+ is used, which is specified by the +mappedBy+ element of the +@OneToMany+ annotation. Hibernate will search for corresponding +WorkingTime+ objects automatically when a +StaffMember+ is loaded.
 
@@ -293,17 +288,17 @@ For 1:n and n:m relations, the OASP4J demands that (unordered) Sets and no other
 For example, if +WorkingTime+ objects should be sorted by their start time, this could be done like this:
 [source,java]
 ----
-private List<WorkingTimes> workingTimes;
+  private List<WorkingTimes> workingTimes;
  
-    @OneToMany(mappedBy = "staffMember")
-    @OrderBy("startTime asc")
-    public List<WorkingTime> getWorkingTimes() {
-        return workingTimes;
-    }
+  @OneToMany(mappedBy = "staffMember")
+  @OrderBy("startTime asc")
+  public List<WorkingTime> getWorkingTimes() {
+    return workingTimes;
+  }
  
-    public void setWorkingTimes(List<WorkingTime> workingTimes) {
-        this.workingTimes = workingTimes;
-    }
+  public void setWorkingTimes(List<WorkingTime> workingTimes) {
+    this.workingTimes = workingTimes;
+  }
 ----
 The value of the +@OrderBy+ annotation consists of an attribute name of the class followed by +asc+ (ascending) or +desc+ (descending). 
 
@@ -311,17 +306,17 @@ To store information about a n:m relationship, a separate table has to be used, 
 For example if one wanted to extend the example application so that all ingredients of one +FoodDrink+ can be saved and to model the ingredients themselves as entities (e.g. to store additional information about them), this could be modeled as follows (extract of class +FoodDrink+):
 [source,java]
 ----
-private Set<Order> ingredients;
+  private Set<Order> ingredients;
  
-    @ManyToMany
-    @JoinTable
-    public Set<Ingredient> getIngredients() {
-        return ingredients;
-    }
+  @ManyToMany
+  @JoinTable
+  public Set<Ingredient> getIngredients() {
+    return ingredients;
+  }
  
-    public void setOrders(Set<Ingredient> ingredients) {
-        this.ingredients = ingredients;
-    }
+  public void setOrders(Set<Ingredient> ingredients) {
+    this.ingredients = ingredients;
+  }
 ----
 Information about the relation is stored in a table called +BILL_ORDER+ that has to have two columns, one for referencing the Bill, the other one for referencing the Order. Note that the +@JoinTable+ annotation is not needed in this case because a separate table is the default solution here (same for n:m relations) unless there is a +mappedBy+ element specified.
      
@@ -337,11 +332,11 @@ Application based on the OASP4J must use lazy loading per default. Projects gene
 For some entities it might be beneficial if eager loading is used. For example if every time a +Bill+ is processed, the +Order+ entities it refers to are needed, eager loading can be used as shown in the following listing:
 [source,java]
 ----
-@OneToMany(fetch = FetchType.EAGER)
-    @JoinTable
-    public Set<Order> getOrders() {
-        return orders;
-    }
+  @OneToMany(fetch = FetchType.EAGER)
+  @JoinTable
+  public Set<Order> getOrders() {
+    return orders;
+  }
 ----
 This can be done with all four types of relationships (annotations: +@OneToOne+, +@ManyToOne+, +@OneToMany+, +@ManyToOne+).
 
@@ -350,10 +345,10 @@ It is not only possible to specify what happens if an entity is loaded that has 
 This can be changed by using the +cascade+ element of the annotation that specifies the relation type (+@OneToOne+, +@ManyToOne+, +@OneToMany+, +@ManyToOne+). For example, if a +StaffMember+ is persisted, all its +WorkingTime+'s should be persisted and if the same applies for deletions (and some other situations, for example if an entity is reloaded from the database, which can be done using the +refresh(Object)+ method of an EntityManager), this can be realized as shown in the following listing (extract of the +StaffMember+ class):
 [source,java]
 ----
-    @OneToMany(mappedBy = "staffMember", cascade=CascadeType.ALL)
-    public Set<WorkingTime> getWorkingTime() {
-        return workingTime;
-    }
+  @OneToMany(mappedBy = "staffMember", cascade=CascadeType.ALL)
+  public Set<WorkingTime> getWorkingTime() {
+    return workingTime;
+  }
 ----
 There are several +CascadeTypes+, e.g. to specify that a "cascading behavior" should only
 be used if an entity is persisted (+CascadeType.PERSIST+) or deleted (+CascadeType.REMOVE+), see http://meri-stuff.blogspot.de/2012/03/jpa-tutorial.html[here] for more information. 
@@ -368,24 +363,24 @@ Suppose the restaurant example application has to be extended in a way that it i
 @Embeddable
 public class Address {
     
-    private String street;
+  private String street;
     
-    private String number;
+  private String number;
     
-    private Integer zipCode;
+  private Integer zipCode;
     
-    private String city;
+  private String city;
  
-    @Column(name="STREETNUMBER")
-    public String getNumber() {
-        return number;
-    }
+  @Column(name="STREETNUMBER")
+  public String getNumber() {
+    return number;
+  }
  
-    public void setNumber(String number) {
-        this.number = number;
-    }
+  public void setNumber(String number) {
+    this.number = number;
+  }
     
-    ...  // other getter and setter methods, equals, hashCode
+  ...  // other getter and setter methods, equals, hashCode
 }
 ----
 This class looks a bit like an entity class, apart from the fact that the +@Embeddable+ annotation is used instead of the +@Entity+ annotation and no primary key is needed here. In addition to that the methods +equals(Object)+ and +hashCode()+ need to be implemented as this is required by Hibernate (it is not required for entities because they can be unambiguously identified by their primary key). For some hints on how to implement the +hashCode()+ method please have a look http://stackoverflow.com/questions/113511/hash-code-implementation[here]. 
@@ -398,20 +393,18 @@ Using the address in the +StaffMember+ entity class can be done as shown in the 
 @Entity
 public class StaffMember implements StaffMemberRo {
  
-    ...
+  ...
+  private Address address;
+  ...
  
-    private Address address;
+  @Embedded
+  public Address getAddress() {
+    return address;
+  }
  
-    ...
- 
-    @Embedded
-    public Address getAddress() {
-        return address;
-    }
- 
-    public void setAddress(Address address) {
-        this.address = address;
-    }
+  public void setAddress(Address address) {
+    this.address = address;
+  }
 } 
 ----
 The +@Embedded+ annotation needs to be used for embedded attributes. Note that if in all columns in the +StaffMember+'s table that belong to the +Address+ embeddable there are null values, the +Address+ is null when retrieving the +StaffMember+ entity from the database. This has to be considered when implementing the application core to avoid NullPointerException's.
@@ -441,45 +434,43 @@ The following listings show how to realize a class hierarchy among entity classe
 @Inheritance(strategy=InheritanceType.SINGLE_TABLE)
 public abstract class FoodDrink {
     
-    private long id;
+  private long id;
     
-    private String description;
+  private String description;
     
-    private byte[] picture;
+  private byte[] picture;
 
-    private long version;
+  private long version;
 
-    
-    @Id
-    @Column(name = "ID")
-    @GeneratedValue(generator = "SEQ_GEN")
-    @SequenceGenerator(name = "SEQ_GEN", sequenceName = "SEQ_FOODDRINK")
-    public long getId() {
-        return this.id;
-    }
+  @Id
+  @Column(name = "ID")
+  @GeneratedValue(generator = "SEQ_GEN")
+  @SequenceGenerator(name = "SEQ_GEN", sequenceName = "SEQ_FOODDRINK")
+  public long getId() {
+    return this.id;
+  }
  
-    public void setId(long id) {
-        this.id = id;
-    }
+  public void setId(long id) {
+    this.id = id;
+  }
  
-    ...
+  ...
 }
-
 
 ...
 
 @Entity
 public class Drink extends FoodDrink {
     
-    private boolean alcoholic;
+  private boolean alcoholic;
  
-    public boolean isAlcoholic() {
-        return alcoholic;
-    }
+  public boolean isAlcoholic() {
+    return alcoholic;
+  }
  
-    public void setAlcoholic(boolean alcoholic) {
-        this.alcoholic = alcoholic;
-    }
+  public void setAlcoholic(boolean alcoholic) {
+    this.alcoholic = alcoholic;
+  }
 }
 ----
 To specify how to map the class hierarchy, the +@Inheritance+ annotation is used. Its element +strategy+ defines which type of mapping is used and can have the following values: +InheritanceType.SINGLE_TABLE+ (= one table per hierarchy), +InheritanceType.TABLE_PER_CLASS+ (= one table per subclass) and +InheritanceType.JOINED+ (= one table per subclass, joined tables).
