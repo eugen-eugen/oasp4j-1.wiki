@@ -101,7 +101,12 @@ This documentation depends on Spring Security v3.2.5.RELEASE:
 These lists will be maintained each release, which will include a Spring Security upgrade. Thus first, we will not loose any changes from the possibly updated default filter chain of Spring Security. Second, due to the absolute declaration of the filter order, you might not get any strange behavior in your system after upgrading to a new version of Spring Security.
 
 === Users vs. Systems
-TODO
+If we are talking about authentication we have to distinguish two forms of principals:
+
+* human users
+* autonomous systems
+
+While e.g. a Kerberos/SPNEGO Single-Sign-On makes sense for human users it is pointless for authenticating autonomous systems. So always keep this in mind when you design your authentication mechanisms and separate access for human users from access for systems.
 
 == Authorization
 
@@ -109,9 +114,7 @@ TODO
 
 > Authorization is the verification that an authenticated user is allowed to perform the operation he intends to invoke.
 
-=== General discussion
-
-==== Clarification of terms
+=== Clarification of terms
 
 For clarification we also want to give a common understanding of related terms that have no unique definition and consistent usage in the wild.
 
@@ -127,7 +130,7 @@ For simple scenarios a principal has a single role associated. In more complex s
 | Access Control | Any permission, group, role, etc., which declares a control for access management.
 |=======================
 
-==== Suggestions on the access model
+=== Suggestions on the access model
 The access model provided by oasp4j-security follows this suggestions:
 
 * Each Access Control (permission, group, role, ...) is uniquely identified by a human readable string.
@@ -139,8 +142,12 @@ The access model provided by oasp4j-security follows this suggestions:
 * We try to avoid negative permissions, that is a user has no permission by default but only those granted to him additively permit him for executing use cases.
 * Technically we consider permissions as a secret of the application. Administrators shall not fiddle with individual permissions but grant them via groups. So the access management provides a list of strings identifying the Access Controls of a user. The individual application itself contains these Access Controls in a structured way, whereas each group forms a permission tree.
 
+=== oasp4j-security
 
-=== oasp4j implementation
+The OASP provides a ready to use module +oasp4j-security+ that is based on http://projects.spring.io/spring-security/[spring-security] and makes your life a lot easier.
+
+.OASP4J Security Model
+image::http://oasp.github.io/oasp4j/images/Security-AccessControl.png["access-control", width="450"]
 
 ==== Role-based Authorization
 
