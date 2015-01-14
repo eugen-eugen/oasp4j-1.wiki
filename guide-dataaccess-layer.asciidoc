@@ -485,7 +485,7 @@ A remaining anomaly is when two stakeholders concurrently access a record, do so
 As a best practice we are using optimistic locking for regular end-user link:guide-service-layer[services] (OLTP) and pessimistic locking for link:guide-batch-layer[batches].
 
 ==== Optimistic Locking
-The class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ already provides optimistic locking via a +modificationCounter+ with the +@Version+ annotation. Therefore JPA takes care of optimistic locking for you. When entities are transferred to clients, modified and send back for update you need to ensure the +modificationCounter+ is part of the game. If you follow our guides about link:guide-transferobject[transfer-objects] and link:guide-service-layer[services] this will also work out of the box.
+The class +io.oasp.module.jpa.persistence.api.AbstractPersistenceEntity+ already provides optimistic locking via a +modificationCounter+ with the +@Version+ annotation. Therefore JPA takes care of optimistic locking for you. When entities are transferred to clients, modified and sent back for update you need to ensure the +modificationCounter+ is part of the game. If you follow our guides about link:guide-transferobject[transfer-objects] and link:guide-service-layer[services] this will also work out of the box.
 You only have to care about two things:
 
 * How to deal with optimistic locking in xref:relationships[relationships]? +
