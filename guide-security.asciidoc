@@ -154,11 +154,7 @@ The diagram shows the model of +oasp4j-security+ that separates two different as
 * The _Indentity- and Access-Management_ is provided by according products and typically already available in the enterprise landscape (e.g. an active directory). It provides a hierarchy of _primary access control objects_ (roles and groups) of a user. An administrator can grant and revoke permissions (indirectly) via this way.
 * The application security is using +oasp4j-security+ defines a hierarchy of _secondary access control objects_ (groups and permissions) in the file +access-control-schema.xml+ (see https://github.com/oasp/oasp4j/blob/develop/oasp4j-samples/oasp4j-sample-core/src/main/resources/config/app/security/access-control-schema.xml[example from sample app]). This hierarchy defines the application internal access control schema that should be an implementation secret of the application. Only the top-level access control objects are public and define the interface to map from the primary to secondary access control objects. This mapping is simply done by using the same names for access control objects to match.
 
-==== Role-based Authorization
-
-As state of the art oasp4j will focus on role-based authorization to cope with authorization for executing use case of an application. In the following we will describe also a simple solution already provided by the oasp4j-security module, which might be interesting for your project, but also can be simply replaced by any other source for authorization.
-
-**Access Control Schema**
+==== Access Control Schema
 
 The `oasp4j-security` module provides a simple and efficient way to define permissions and roles. The file `access-control-schema.xml` is used to define the mapping from groups to permissions. The general terms discussed above can be mapped to the implementation as follows:
 
@@ -226,7 +222,7 @@ To integrate the oasp4j-security provided access control schema, you can simply 
 <bean id="AccessControlSchemaProvider" class="io.oasp.module.security.common.impl.accesscontrol.AccessControlSchemaProviderImpl"/>
 ----
 
-**Configuration on URL level**
+==== Configuration on URL level
 
 The authorization (in terms of Spring security "access management") can be enabled seperately for different url patterns, the request will be matched against. The order of these url patterns is essential as the first matching pattern will declare the access restriction for the incoming request (see access attribute). Here an example:
 
@@ -258,9 +254,26 @@ The authorization (in terms of Spring security "access management") can be enabl
 </bean>
 ----
 
-**Configuration on Java Method level**
+==== Configuration on Java Method level
+As state of the art oasp4j will focus on role-based authorization to cope with authorization for executing use case of an application. 
+We will use the JSR250 annotations, mainly `@RolesAllowed`, for authorizing method calls against the permissions defined in the annotation body. This has to be done for each use-case method in logic layer. Here is an example:
 
-We will use the jsr250 annotation `@RolesAllowed` for authorizing method calls against the permissions defined in the annotation body. The jsr250 has to be enabled using the similarly named attribute of global-method-security.
+[source,java]
+----
+public class UcFindTableImpl extends AbstractTableUc implements UcFindTable {
+
+  @RolesAllowed(PermissionConstants.FIND_TABLE)
+  public TableEto findTable(Long id) {
+
+    return getBeanMapper().map(getTableDao().findOne(id), TableEto.class);
+  }
+}
+----
+Now this method can only be called if a user is logged-in that has the permission `FIND_TABLE`.
+
+//////////////////////////////////////////
+JH: IMHO too much options causing confusion. When necessary one can still study the spring-sec documentation.
+The jsr250 has to be enabled using the similarly named attribute of global-method-security.
 Custom authorization managers could be registered using the access-decision-manager-ref in the global-method-security. Here an example:
 
 .Extensive example of authorization using jsr250
@@ -278,6 +291,7 @@ Custom authorization managers could be registered using the access-decision-mana
     </constructor-arg>
 </bean>
 ----
+//////////////////////////////////////////
 
 ==== Check Data-based Permissions
 Currently, we have no best practices and reference implementations to apply permission based access on an application's data.
