@@ -168,17 +168,7 @@ The `oasp4j-security` module provides a simple and efficient way to define permi
 |Access Control|`AccessControl`| Super type that represents a tree of `AccessControlGroups` and `AccessControlPermissions`. If a principal "has" a `AccessControl` he also "has" all `AccessControls` with according permissions in the spanned sub-tree.
 |=======================
 
-The following `access-control-schema.xml` will show a simple example of declaring
-
-* a group named `ReadMasterData`, which grants four different permissions, e.g., `OfferManagement_GetOffer`
-* a group named `Waiter`, which
-** also grants all permissions from the group `Barkeeper`
-** in addition grants the permission `TableManagement_ChangeTable`
-** is marked to be a `role` for further application needs.
-
-The oasp4j-security module automatically detects invalid configurations, which might implement include cycles. Having such case, it will throw an exception.
-
-.Example access-control-schema.xml implemented by oasp4j-security module
+.Example access-control-schema.xml
 [source,xml]
 ----
 <?xml version="1.0" encoding="UTF-8"?>
@@ -204,7 +194,17 @@ The oasp4j-security module automatically detects invalid configurations, which m
 </access-control-schema>
 ----
 
-Unfortunately, Spring Security does not provide differentiated interfaces for authentication and authorization. Thus we have to provide an  `AuthenticationProvider`, which is provided from Spring Security as an interface for authentication and authorization simultaneously.
+This example `access-control-schema.xml` declares
+
+* a group named `ReadMasterData`, which grants four different permissions, e.g., `OfferManagement_GetOffer`
+* a group named `Waiter`, which
+** also grants all permissions from the group `Barkeeper`
+** in addition grants the permission `TableManagement_ChangeTable`
+** is marked to be a `role` for further application needs.
+
+The oasp4j-security module automatically validates the schema configuration and will throw an exception if invalid.
+
+Unfortunately, Spring Security does not provide differentiated interfaces for authentication and authorization. Thus we have to provide an `AuthenticationProvider`, which is provided from Spring Security as an interface for authentication and authorization simultaneously.
 To integrate the oasp4j-security provided access control schema, you can simply inherit your own implementation from the oasp4j-security provided abstract class `AbstractAccessControlBasedAuthenticationProvider` and register your `ApplicationAuthenticationProvider` as an `AuthenticationManager`. Doing so, you also have to declare the two Beans `AccessControlProvider` and `AccessControlSchemaProvider` as listed below, which are precondition for the `AbstractAccessControlBasedAuthenticationProvider`.
 
 .Example integration of oasp4j-security access control schema
