@@ -56,7 +56,7 @@ cd java
 mvn install
 -----
 +
-.. You can then extract the client from +oasp4js-sample/java/target/oasp4js-sample-*-web.zip+ into +oaps4j-example-application/src/main/webapp/jsclint+ or for simpler development run both tomcat and as overlay via:
+.. You can then extract the client from +oasp4js-sample/java/target/oasp4js-sample-*-web.zip+ into +oaps4j-sample-server/src/main/webapp/jsclint+ or for simpler development run both tomcat and as overlay via:
 +
 [source,cmd]
 -----
