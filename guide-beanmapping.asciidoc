@@ -43,22 +43,4 @@ return getBeanMapper().map(person, PersonTo.class);
 
 There is also additional support for mapping entire collections.
 
-TODO: 
-
-* generate javadoc and link from here
-* link:../issues/4[choose underlying bean mapper implementation]
-
-
-Spring has to be configured to set the property +dozer+ correctly.
-[source,xml]
-----
-  <context:component-scan base-package="io.oasp.module.beanmapping"/>
-  <bean id="dozer" class="org.dozer.DozerBeanMapper" scope="singleton">
-    <property name="mappingFiles">
-      <list>
-        <value>config/app/common/dozer-mapping.xml</value>
-      </list>
-    </property>
-  </bean>
-----
 Dozer has been configured as Spring bean in the file +src/main/resources/config/app/common/beans-dozer.xml+.
