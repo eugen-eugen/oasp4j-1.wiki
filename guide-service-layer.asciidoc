@@ -162,6 +162,7 @@ Here we can see a REST service for the link:architecture#business-architecture[b
 
 NOTE: With JAX-RS it is important to make sure that each service method is annotated with the proper HTTP method (+@GET+,+@POST+,etc.) to avoid unnecessary debugging. So you should take care not to forget to specify one of these annotations.
 
+===== JAX-RS Configuration
 All your services have to be declared in the +beans-service.xml+ file. For the example this would look as following:
 [source,xml]
 --------
