@@ -340,7 +340,7 @@ We address these common threats individually in _security_ sections of our techn
 
 |https://www.owasp.org/index.php/Top_10_2013-A9-Using_Components_with_Known_Vulnerabilities[A9 Using Components with Known Vulnerabilities]
 |subscribe to security newsletters, recheck products and their versions continuously, use OASP dependency management
-|TODO
+|https://cve.mitre.org/news/newsletter.html[CVE newsletter]
 
 |https://www.owasp.org/index.php/Top_10_2013-A10-Unvalidated_Redirects_and_Forwards[A10 Unvalidated Redirects and Forwards]
 |Avoid using redirects and forwards, in case you need them do a security audit on the solution.
