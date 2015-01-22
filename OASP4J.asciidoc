@@ -1,6 +1,6 @@
-= Open Application Standard Platform for Java
+= Open Application Standard Platform for Java V1.0.0
 Jörg Hohwiller <joerg.hohwiller@capgemini.com>
-v0.1
+v1.0
 :imagesdir: ./
 :footnote: test footnote from asciidoc
 :productname: test productname from asciidoc
@@ -29,10 +29,6 @@ include::coding-conventions[]
 :leveloffset: 2
 
 include::guide-client-layer[]
-
-<<<<
-
-include::guide-batch-layer[]
 
 <<<<
 
