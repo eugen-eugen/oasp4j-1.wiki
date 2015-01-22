@@ -56,7 +56,7 @@ SOAP is a common protocol that is rather complex and heavy. It allows to build i
 
 ==== JAX-WS
 For building web-services with Java we use the https://jcp.org/en/jsr/detail?id=224[JAX-WS] standard.
-TODO: There are two approaches
+There are two approaches:
 
 * code first
 * contract first
@@ -98,9 +98,7 @@ Finally we have to register our service implementation in the spring configurati
 The +implementor+ attribute references an existing bean with the ID +TablemanagementWebService+ that corresponds to the +@Named+ annotation of our implementation (see link:guide-dependency-injection[dependency injection guide]). The +address+ attribute defines the URL path of the service.
 
 ==== SOAP Custom Mapping
-In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to TODO
-
-REVIEW: Both SOAP and REST+XML will be done based on JAXB. So this is technically all about JAXB. Should we write a separate guide for JAXB and place references?
+In order to map custom link:guide-datatype[datatypes] or other types that do not follow the Java bean conventions, you need to write adapters for JAXB (see link:guide-xml[XML]).
 
 ==== SOAP Testing
 For testing SOAP services in general consult the link:guide-testing[testing guide].
@@ -188,7 +186,7 @@ Further we define how to use the HTTP status codes for REST services properly. I
 |204          |No Content  |_none_           |Result of successful POST, DELETE, or PUT (void return)
 |400          |Bad Request |error details    |The HTTP request is invalid (parse error, validation failed)
 |401          |Unauthorized|_none_ (security)|Authentication failed
-|403          |Forbidden   |_none_ (security)|Authorization failed (TODO also reply 401?)
+|403          |Forbidden   |_none_ (security)|Authorization failed
 |404          |Not found   |_none_           |Either the service URL is wrong or the requested resource does not exist
 |500          |Server Error|error code, UUID |Internal server error occurred (used for all technical exceptions)
 |=======================
@@ -242,7 +240,7 @@ For manual testing REST services there are browser plugins:
 * Chrome: http://www.getpostman.com/[postman] (https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo[advanced-rest-client])
 
 === HTTP-Invoker
-TODO
+http://docs.spring.io/spring-integration/docs/2.0.x/reference/html/httpinvoker.html[HTTP-Invoker] is a very simple and easy to use communication protocol that is part of spring remoting. It simply sends the serialized method call with all its arguments and sends the data via HTTP(S).
 
 == Service Considerations
 The term _service_ is quite generic and therefore easily misunderstood. It is a unit exposing coherent functionality via a well-defined interface over a network. For the design of a service we consider the following aspects:
@@ -263,6 +261,4 @@ Process individual entities (for processing large sets of data use a link:guide-
 avoid polymorphism, RPC methods with unique name per signature and no overloading, avoid attachments (consider separate download service), etc.
 
 == Security
-A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks.
-
-TODO
+A common security threat is https://www.owasp.org/index.php/Top_10_2013-A8-Cross-Site_Request_Forgery_(CSRF)[CSRF] for REST services. Therefore all REST operations that are performing modifications (PUT, POST, DELETE, etc. - all except GET) have to be secured against CSRF attacks. In OASP4J we are using spring-security that already solves CSRF token generation and verification. The integration is part of the application template as well as the sample-application.
