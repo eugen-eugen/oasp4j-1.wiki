@@ -18,13 +18,19 @@ For testing please follow our general best practices:
 * Test automation is good but should be considered in relation to cost per use. Creating full coverage via UI integration tests can cause a massive amount of test-code that can turn out as a huge maintenance hell. Always consider all aspects including product life-cycle, criticality of use-cases to test, and variability of the aspect to test (e.g. UI, test-data).
 * Use continuous integration and establish that the entire team wants to have clean builds and running tests.
 
-== Module Testing
-For module testing we use JUnit and TODO-Mock (EasyMock, PowerMock, Mockito)?
+== Test Automation
+For test automation we use JUnit. Further we are using according enhancements and addons such as http://hamcrest.org/JavaHamcrest/[harmcrest], http://docs.spring.io/spring/docs/current/spring-framework-reference/html/testing.html#integration-testing[spring-test] or http://mockito.org/[mockito].
 
-== Integration Testing
-For integration testing we currently use plain Junit. For more flexibility and more readable tests we use http://hamcrest.org/JavaHamcrest/[hamcrest] which contains a foundation set of matchers.
+== Test Levels
 
-TODO example
+=== Module Testing
+For module testing means to test single classes or tiny modules of the code-base in isolation. 
+
+=== Component Testing
+Component testing means to test a business component with its component part for logic and data-access layer. Tests invoke the link:guide-logic-layer[logic layer] but link:guide-dataaccess-layer[data-access layer] will be tested implicitly. If the business component invokes external systems, these must be replaced by mocks.
+
+=== Integration Testing
+Integration testing means to test the integrated application. Therefore the application is build as deployable file and started in a container. Then tests are performed via HTTP on services of the link:guide-service-layer[service layer]. External systems have to be mocked. 
 
 == Test Coverage
 We are using tools (SonarQube/Jacoco) to measure the coverage of the tests. Please always keep in mind that the only reliable message of a code coverage of +X%+ is that +(100-X)%+ of the code is entirely untested. It does not say anything about the quality of the tests or the software though it often relates to it.
