@@ -41,15 +41,10 @@ The specifics for datatypes are as following:
 == Datatypes in Entities
 The usage of custom datatypes in entities is explained in the link:guide-dataaccess-layer#entities-and-datatypes[persistence layer guide].
 
-http://m-m-m.sourceforge.net/apidocs/net/sf/mmm/persistence/impl/hibernate/usertype/package-summary.html
-
 == Datatypes in Transfer-Objects
 
-=== JAXB
-TODO (explain)
+=== XML
+For mapping datatypes with JAXB see link:guide-xml[XML guide].
 
-=== JAX-RS
-The usage of custom datatypes in transfer-objects used in REST services is explained in the link:guide-service-layer#rest[serivce layer guide].
-
-=== JAX-WS
-TODO (avoid)
+=== JSON
+For mapping datatypes from and to JSON see link:guide-json#json-custom-mapping[JSON custom mapping].
