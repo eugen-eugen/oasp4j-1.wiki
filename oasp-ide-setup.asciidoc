@@ -60,7 +60,7 @@ If you get an error instead of the git help output, please redo step 1.
 cd workspaces/main/oasp4js-sample
 npm install -g grunt-cli
 npm install -g bower
-npn install
+npm install
 cd java
 mvn install
 -----
