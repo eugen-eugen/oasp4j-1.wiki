@@ -565,7 +565,7 @@ V<version>\__<description> (e.g.: V0003__Add_new_table.sql). For new SQL based m
 * constraints all UPPERCASE with 
  * PK_{table} for primary key
  * FK_{sourcetable}2{target} for foreign keys
- * UK_{table}_{property} for unique constraints
+ * UC_{table}_{property} for unique constraints
 * Inserts always with the same order of properties in blocks for each table
 * Insert properties always starting with id, modificationCounter, [dtype, ] ...
 
