@@ -18,7 +18,15 @@ set MAIN_BRANCH=main
 set SETTINGS_REL_PATH=oasp4j\settings
 -----
 +
-. Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. At least, cloning of +oasp4j+ is recommended. +
+. Clone the git repositories you need to work on into +$projectLoc\workspaces\main+. E.g. open +console.bat+:
++
+[source,bash]
+-----
+cd workspaces/main
+git clone https://github.com/oasp/oasp4j.git
+git clone https://github.com/oasp/oasp4js.git
+-----
++
 You should end up having a structure like this in +$projectLoc+
 +
 * +conf+
@@ -31,8 +39,9 @@ You should end up having a structure like this in +$projectLoc+
 *** +oasp4j+
 **** +settings+
 **** ...
-*** +oasp4j.wiki+
 *** +oasp4js+
+**** +app+
+**** ...
 ** +readme.txt+
 * +console.bat+
 * ...
