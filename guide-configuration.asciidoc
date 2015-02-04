@@ -15,13 +15,11 @@ In general we distinguish the following kinds of configurations that are explain
 The application configuration contains all internal settings of the application (component implementations, integration, database mappings, etc.) and is maintained by the application developers.
 As we make intensive use of the spring framework this is especially about Spring XML configuration files. According to link:guide-dependency-injection[dependency-injection] we only use Spring XML to configure specific integrations and general setup. The application configuration resides in the folder +app+. 
 
-=== beans-application.xml
+=== beans-application
 As you can see in our xref:configuration-files[configuration file layout] we use +beans-application.xml+ to bundle the configuration of the entire application. This file represents the root of the application configuration and imports all other configurations for different aspects (layers and technical components).
 
-=== beans-[aspect].xml
-Every aspects of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file beans-aspect.xml, which is is the root configuration file for this aspect.
-
-Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
+=== beans-aspect
+Every aspects of an application configuration lies in an own folder, named after the aspect. The folder contains the configuration file +beans-aspect.xml+, which is is the root configuration file for this aspect. Every configuration +beans-aspect.xml+ can again be divided into additional configurations located in the same +aspect+ folder. 
 
 Example of an aspect structure:
 
@@ -33,7 +31,7 @@ For further explanation of the Spring XML configuration consult http://docs.spri
 
 You can find a more comprehensive example of the structure of an application configuration at the xref:configuration-files[configuration file layout example].
 
-=== logback.xml
+=== Logging configuration
 The main configuration file +logback.xml+ resides directly in +src/main/resources+ and is not located in the +app+ folder. The logging configuration is explained in detail in the link:guide-logging#configuration[logging guide]. 
 
 == Environment Configuration
