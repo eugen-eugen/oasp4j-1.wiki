@@ -30,7 +30,6 @@ git clone https://github.com/oasp/oasp4js.git
 You should end up having a structure like this in +$projectLoc+
 +
 * +conf+
-* +development+
 * +scripts+
 * +software+
 * +system+
