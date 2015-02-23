@@ -27,6 +27,7 @@ git clone https://github.com/oasp/oasp4j.git
 git clone https://github.com/oasp/oasp4js.git
 -----
 +
+. Run the script +$projectLoc\update-all-workspaces.bat+.
 You should end up having a structure like this in +$projectLoc+
 +
 * +conf+
@@ -47,7 +48,6 @@ You should end up having a structure like this in +$projectLoc+
 * +variables.bat+
 * +variables-customized.bat+
 +
-. Run the script +$projectLoc\update-all-workspaces.bat+.
 . Run the new script +$projectLoc\eclipse-main.bat+ to start the Eclipse IDE.
 . *In Eclipse* select +File > Import... > Import existing Maven Project+ and then choose the cloned projects from your workspace.
 . In Eclipse +Servers+ view right click on +Tomcat+, select +Add and remove...+ and choose the +oasp4j-sample-server+ project. Then if you start tomcat, you can test the sample application  browsing to +http://localhost:8081/oasp4j-sample-server/security/login+ (see https://github.com/oasp/oasp4j/blob/develop/settings/eclipse/workspace/setup/Servers/Tomcat7-config/tomcat-users.xml[+tomcat-users.xml+] for login credentials). ATTENTION: By default the sample application redirects to +jsclient+ for the oasp4js sample client that is build later in a following step (see below). Until then you will get a 404 (not found) error after that redirect.
@@ -67,6 +67,7 @@ If you get an error instead of the git help output, please redo step 1.
 -----
 cd workspaces/main/oasp4js/
 npm install -g gulp
+npm install -g bower
 npm install
 cd java
 mvn install
