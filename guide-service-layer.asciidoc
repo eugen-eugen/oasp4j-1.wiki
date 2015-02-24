@@ -237,7 +237,7 @@ For testing REST services in general consult the link:guide-testing[testing guid
 
 For manual testing REST services there are browser plugins:
 
-* FF: https://addons.mozilla.org/en-US/firefox/addon/poster/[poster]
+* Firefox: https://addons.mozilla.org/en-US/firefox/addon/httprequester/[httprequester] (or https://addons.mozilla.org/en-US/firefox/addon/poster/[poster])
 * Chrome: http://www.getpostman.com/[postman] (https://chrome.google.com/webstore/detail/advanced-rest-client/hgmloofddffdnphfgcellkdfbfbjeloo[advanced-rest-client])
 
 === HTTP-Invoker
