@@ -515,7 +515,7 @@ For database auditing we use http://envers.jboss.org/[hibernate envers]. If you 
 </dependency>
 ----
 
-Make sure your entity manager bean configuration (in beans-jpa.xml) has the following property set.
+Make sure that entity manager (configured via beans-jpa.xml) also scans the package from the oasp4j-jpa[-envers] in order to work properly.
 [source,xml]
 ----
 ...
