@@ -546,7 +546,7 @@ When auditing is enabled for an entity an additional database table is used to s
   database.hibernate.hbm2ddl.auto=create
 ----
 
-An other possibility is to put them in your xref:database_migration[database migration] scripts like so.
+An other possibility is to put them in your xref:database-migration[database migration] scripts like so.
 [source, sql]
 ----
 CREATE CACHED TABLE PUBLIC.REVINFO(
