@@ -2,6 +2,6 @@
 
 TODO
 
-* link:tutorial-ide-setup[setup IDE]
-* link:tutorial-create-project[create your first project]
-* ...
+* link:tutorial-ide-setup[Setup IDE]
+* link:tutorial-coding-conventions[Coding Conventions of OASP]
+* link:tutorial-create-project[Create Your First Project]
