@@ -14,7 +14,7 @@ For contributions to the code please consider:
 * Create a https://help.github.com/articles/fork-a-repo/[fork] of the repository on github to your private github space.
 * Checkout this fork and do your modifications.
 * Ensure that we stick to our link:coding-conventions[].
-* check in features or fixes as individual commits associated with an link:../issues[issue] using the commit message format:
+* Check in features or fixes as individual commits associated with an link:../issues[issue] using the commit message format:
 +
 [source]
 #<issueId>: <describe your change>
