@@ -37,4 +37,3 @@
 * link:oasp-ide-setup[IDE Setup]
 * link:oasp-code[Code]
 * link:oasp-documentation[Documentation]
-* link:oasp-responsibilities[Responsibilities]
