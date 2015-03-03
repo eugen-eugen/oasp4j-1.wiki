@@ -2,4 +2,5 @@
 * http://msysgit.github.io/ 
 * Click forward till "Adjusting your PATH environment" - select "Use Git from the Windows Command Prompts"
 
+image:images/Use Git from the Windows Command Prompts.jpg[Adjusting your PATH environment]
 
