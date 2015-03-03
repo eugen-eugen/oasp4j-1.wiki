@@ -3,4 +3,3 @@
 * Click forward till "Adjusting your PATH environment" - select "Use Git from the Windows Command Prompts"
 
 
-image::C:\Users\jschowal\Desktop\OASP4j Tutorial Items\Prints 2.0\Git hub client[Adjusting your PATH environment]
