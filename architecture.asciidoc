@@ -1,5 +1,7 @@
 :toc:
 toc::[]
+:idprefix:
+:idseparator: -
 
 = Architecture
 
