@@ -1,4 +1,4 @@
-1. Download Git SCM for windows and create a client 
+*1. Download Git SCM for windows and create a client*
 * http://msysgit.github.io/ 
 * Click forward till "Adjusting your PATH environment" - select "Use Git from the Windows Command Prompts"
 
@@ -6,5 +6,5 @@ image::https://github.com/schowalter0112/Prints-OASP4j-Tutorial/blob/master/Git%
 
 
 
-2. Download TortoiseiGit - Interface to Git Version Control
+*2. Download TortoiseiGit - Interface to Git Version Control*
 * https://code.google.com/p/tortoisegit/
